@@ -59,7 +59,12 @@ async function insertDocstring(editor: vscode.TextEditor, def: Definition): Prom
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-  const license = new License(context);
+  const license = new License(context, {
+    product: 'Docline',
+    features: 'documenting a whole file at once',
+    howTo: 'Try it: right-click in a Python file → Generate Docstrings for Entire File.',
+  });
+  context.subscriptions.push(license);
   // Don't block activation on the license check: the completion provider must be ready immediately.
   void license.init();
 

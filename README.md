@@ -28,6 +28,8 @@ Set `docline.style` to `google` (default), `numpy` or `sphinx`.
 
 ## Docline Pro
 
+**Try it free:** every Pro feature is unlocked for your first 7 days — no signup, no card. After that, keep them with a one-time license.
+
 Part of the one-time **Branchline Pro** license (no subscription):
 
 - **Document an entire file at once** — right-click → *Generate Docstrings for Entire File* adds docstrings to every undocumented function and class.

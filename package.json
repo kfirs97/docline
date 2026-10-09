@@ -1,6 +1,6 @@
 {
   "name": "docline-python-docstring-generator",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "scripts": {
     "build": "node esbuild.mjs",
     "test": "node esbuild.mjs --tests && node --test dist-test/*.test.js",

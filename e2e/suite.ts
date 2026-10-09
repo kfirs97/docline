@@ -22,5 +22,16 @@ export async function run(): Promise<void> {
   await new Promise(r => setTimeout(r, 300));
   const text = doc.getText();
   assert.match(text, /def scale\(x, k=2\):\n {4}"""_summary_\n\n {4}Args:\n {8}x: _description_\n {8}k \(optional\): _description_ Defaults to 2\./, text);
+  // 3) The 7-day Pro trial is active on first run: whole-file generation works without a license prompt.
+  const fresh = await vscode.workspace.openTextDocument({ language: 'python', content: 'def double(n):\n    return n * 2\n\n\nclass Box:\n    pass\n' });
+  await vscode.window.showTextDocument(fresh);
+  const before = (fresh.getText().match(/"""_summary_/g) ?? []).length;
+  await Promise.race([
+    vscode.commands.executeCommand('docline.generateFile'),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('generateFile blocked — trial not active?')), 5000)),
+  ]);
+  await new Promise(r => setTimeout(r, 300));
+  const after = (fresh.getText().match(/"""_summary_/g) ?? []).length;
+  assert.ok(after > before, `whole-file generation added docstrings during the trial (${before} → ${after})`);
   console.log('E2E: all checks passed');
 }
