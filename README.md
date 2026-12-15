@@ -47,6 +47,7 @@ Run **`Docline: Get Docline Pro`**, then **`Docline: Enter Pro License Key`**.
 
 ## Also by the author
 
+- **[Traceline — AI Blame for Claude Code & Codex](https://marketplace.visualstudio.com/items?itemName=branchline.traceline)** — see which lines Claude Code or Codex wrote, and the prompt behind each one. Same Pro license.
 - **[Branchline — Git Graph](https://marketplace.visualstudio.com/items?itemName=branchline.branchline)** — a fast, maintained Git Graph.
 - **[TODO Lens — Better Comments & TODO Tree](https://marketplace.visualstudio.com/items?itemName=branchline.todo-lens)** — color-coded comments and every TODO in one tree.
 - **[Snapline — Code Screenshots](https://marketplace.visualstudio.com/items?itemName=branchline.snapline-code-screenshots)** — beautiful code images in your editor's theme.
